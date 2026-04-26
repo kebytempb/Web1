@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgot Password | OJ Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link class="logo" rel="icon" type="image/png" href="Images/Logo1.jpeg">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                              url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-6">
+
+    <div class="glass-card w-full max-w-[480px] p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+        
+        <button onclick="history.back()" class="absolute top-8 left-8 flex items-center gap-2 text-gray-800 font-bold hover:text-gray-500 transition">
+            <i class="fa-solid fa-chevron-left text-sm"></i>
+            Forgot
+        </button>
+
+        <div class="flex flex-col items-center mt-6 mb-8">
+            <div class="relative w-64 h-48 flex justify-center items-center">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <circle cx="150" cy="60" r="25" fill="#E9A6A6" /> <path d="M140 85 Q160 180 170 180 L110 180 Q120 120 140 85" fill="#D1D5DB" /> <path d="M120 40 Q130 10 150 15 Q175 25 170 70" fill="#1F2937" /> <text x="110" y="40" font-family="Arial" font-size="30" fill="#6366F1" font-weight="bold">?</text>
+                    <rect x="20" y="60" width="80" height="30" rx="10" fill="white" stroke="#E5E7EB" stroke-width="2"/>
+                    <circle cx="35" cy="75" r="3" fill="#6366F1" />
+                    <circle cx="50" cy="75" r="3" fill="#6366F1" />
+                    <circle cx="65" cy="75" r="3" fill="#6366F1" />
+                    <circle cx="80" cy="75" r="3" fill="#6366F1" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-extrabold text-gray-900 mb-3">Forgot Password?</h1>
+            <p class="text-gray-500 leading-relaxed px-4">
+                Don't worry! It happens. Please enter the email address associated with your account
+            </p>
+        </div>
+
+        <form class="space-y-6">
+            <div>
+                <label class="block text-gray-800 font-bold mb-3 ml-1">Enter your email address</label>
+                <div class="relative group">
+                    <span class="absolute inset-y-0 left-4 flex items-center text-gray-400 group-focus-within:text-black transition-colors">
+                        <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <input type="email" required placeholder="alina.solvaeica@gmail.com" 
+                        class="w-full bg-gray-200/70 border border-transparent rounded-2xl py-4 pl-12 pr-12 focus:bg-white focus:border-black outline-none transition-all">
+                    <span class="absolute inset-y-0 right-4 flex items-center text-indigo-600">
+                        <i class="fa-solid fa-square-check text-lg"></i>
+                    </span>
+                </div>
+            </div>
+
+            <button type="submit" 
+                class="w-full bg-black text-white font-bold py-4 rounded-2xl mt-4 hover:bg-gray-800 transition-all shadow-lg active:scale-[0.98]">
+                Get OTP
+            </button>
+        </form>
+    </div>
+
+</body>
+</html>

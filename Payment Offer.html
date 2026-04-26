@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPay Transfer Interface | OJ Technology</title>
+    <link class="logo" rel="icon" type="image/png" href="Images/Logo1.jpeg">
+    <style>
+        :root {
+            --opay-green: #00a88e;
+            --dark-bg: #121212;
+            --text-purple: #5a31a7;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Phone Container */
+        .phone-mockup {
+            width: 360px;
+            background: linear-gradient(180deg, #00826e 0%, #00a88e 100%);
+            border-radius: 40px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 8px solid #222;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        /* OPay Logo Icon */
+        .logo-circle {
+            width: 50px;
+            height: 50px;
+            background-color: #f5f5f5;
+            border-radius: 12px;
+            margin: 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-circle span {
+            color: var(--opay-green);
+            font-size: 30px;
+            font-weight: bold;
+            border: 4px solid var(--opay-green);
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+        }
+
+        h2 {
+            text-transform: uppercase;
+            font-weight: 900;
+            margin: 15px 0 5px 0;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            font-weight: bold;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        /* Recipient Bank Row */
+        .bank-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .bank-info span { font-size: 18px; }
+        .bank-logo { font-weight: 900; font-size: 24px; }
+
+        /* Amount Section */
+        .amount-display {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px dashed rgba(255,255,255,0.3);
+        }
+
+        .amount-label { font-size: 12px; text-transform: uppercase; opacity: 0.8; }
+        .amount-value { font-size: 32px; font-weight: 800; }
+
+        /* Data Cards */
+        .info-card {
+            background-color: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            padding: 35px 10px;
+            position: relative;
+        }
+
+        .label-tab {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: black;
+            color: white;
+            padding: 4px 15px;
+            border-radius: 5px;
+            font-size: 11px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .card-value {
+            color: var(--text-purple);
+            font-size: 34px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        .footer-text {
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 40px;
+            font-style: italic;
+        }
+
+        .footer-icons {
+            margin-top: 15px;
+            font-size: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-mockup">
+        <div class="logo-circle">
+            <div style="border: 5px solid #00a88e; width:20px; height:20px; border-radius:50%;"></div>
+        </div>
+
+        <h2>Pay With Transfer</h2>
+        <div class="subtitle">FASTER & MORE RELIABLE</div>
+
+        <div class="bank-info">
+            <span>Recipient Bank</span>
+            <div class="bank-logo">OPay</div>
+        </div>
+
+        <div class="amount-display">
+            <div class="amount-label">Amount to Pay</div>
+            <div class="amount-value">₦35,000</div>
+        </div>
+
+        <div class="info-card">
+            <div class="label-tab">Account Number</div>
+            <div class="card-value">611-455-8244</div>
+        </div>
+
+        <div class="info-card">
+            <div class="label-tab">Account Name</div>
+            <div class="card-value">KEVIN EZEMAH</div>
+        </div>
+
+        <div class="navigation-footer">
+    <a href="index.html" class="home-link">Back to Home</a>
+    <span class="divider">|</span>
+    <a href="https://wa.me/2348030955700" class="whatsapp-link">Send recipt Here</a>
+</div>
+
+        <div class="footer-text">OPay Beyond Banking...</div>
+        
+        <div class="footer-icons">
+            <span>Google Play</span> | <span>App Store</span> | <span>Licensed by CBN</span>
+        </div>
+    </div>
+
+</body>
+</html>

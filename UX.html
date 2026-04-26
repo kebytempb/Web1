@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn UI/UX Design | OJ Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link class="logo" rel="icon" type="image/png" href="Images/Logo1.jpeg">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        .hero-gradient {
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), 
+                        url('https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+        }
+
+        footer {
+    background-color: #222b38;
+    color: #fff;
+    padding: 60px 10%;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr; /* Makes the middle column slightly narrower */
+    gap: 50px;
+}
+
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* About Section */
+.footer-col.about p {
+    line-height: 1.8;
+    color: #adb5bd;
+}
+
+/* Quick Links Section */
+.footer-col.links ul {
+    list-style: none;
+}
+
+.footer-col.links ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #adb5bd;
+    text-decoration: none;
+    border-bottom: 1px solid #2d3848;
+    transition: 0.3s;
+}
+
+.footer-col.links ul li a.active-link {
+    background-color: #00a2ed;
+    color: white;
+    border-bottom: none;
+}
+
+/* Recent Courses Section */
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d3848;
+}
+
+.recent-text a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.recent-text span {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.recent-item img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    margin-left: 15px;
+    border-left: 3px solid #00a2ed; /* Blue vertical line next to thumbnail */
+}
+
+/* Styling for the new logo */
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo {
+    height: 50px; /* Adjust this to make the logo larger or smaller */
+    width: auto;  /* Maintains original aspect ratio */
+    display: block;
+}
+
+/* Ensure the navbar container aligns everything correctly */
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 20px; /* Slight padding adjustment for the logo height */
+}
+
+/* Updated Nav Links to align with the taller logo */
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+}
+
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div class="bg-slate-900 text-white text-xs py-2 px-6 flex justify-between items-center hidden md:flex">
+        <div class="flex gap-4">
+            <span>Enquiry? +2348030955700</span>
+            <span>ojkebyte@gmail.com</span>
+        </div>
+        <div class="flex gap-3 text-sm">
+            <i class="fa-brands fa-facebook hover:text-blue-400 cursor-pointer"></i>
+            <i class="fa-brands fa-instagram hover:text-pink-400 cursor-pointer"></i>
+            <i class="fa-brands fa-whatsapp hover:text-green-400 cursor-pointer"></i>
+        </div>
+    </div>
+
+    <nav class="bg-white py-4 px-8 flex justify-between items-center shadow-sm sticky top-0 z-50">
+    <div class="flex items-center gap-2">
+        <a href="#" class="logo-wrap">
+    <img src="Images/Logo1.jpeg" alt="Full-Stack Pilot" class="nav-logo">
+        </a>
+    </div>
+    
+    <div class="hidden md:flex gap-8 font-semibold text-gray-600">
+        <a href="index.html" class="hover:text-orange-600 transition">Home</a>
+        
+        <div class="relative group">
+            <button class="flex items-center gap-1 hover:text-orange-600 transition focus:outline-none">
+                Courses
+                <i class="fa-solid fa-chevron-down text-[10px] group-hover:rotate-180 transition-transform"></i>
+            </button>
+
+            <div class="absolute left-0 mt-2 w-56 bg-white border border-gray-100 rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 overflow-hidden">
+                <div class="py-2">
+                    <a href="UX.html" class="flex items-center gap-3 px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition">
+                        <i class="fas fa-pen-nib"></i>
+                        UI/UX Design
+                    </a>
+                    <a href="Frontend.html" class="flex items-center gap-3 px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition">
+                        <i class="fas fa-code"></i>
+                        Frontend
+                    </a>
+                    <a href="Backend.html" class="flex items-center gap-3 px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition">
+                        <i class="fas fa-database"></i>
+                        Backend
+                    </a>
+                    <div class="border-t border-gray-50 my-1"></div>
+                    <a href="Fullstack.html" class="flex items-center gap-3 px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition">
+                        <i class="fas fa-layer-group"></i>
+                        Fullstack Development
+                    </a>
+
+                    <a href="React.html" class="flex items-center gap-3 px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition">
+                        <i class="fab fa-react"></i>
+                       React
+                    </a>
+
+                    <a href="Node Js.html" class="flex items-center gap-3 px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition">
+                        <i class="fab fa-node-js"></i>
+                        Node JS
+                    </a>
+
+                    <a href="Python.html" class="flex items-center gap-3 px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition">
+                        <i class="fab fa-python"></i>
+                       Python Programming
+                    </a>
+
+                    <a href="Video Editing.html" class="flex items-center gap-3 px-4 py-3 hover:bg-orange-50 hover:text-orange-600 transition">
+                        <i class="fas fa-video"></i>
+                        Video Editing
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <a href="Contact.html" class="hover:text-black transition">Contact Us</a>
+    </div>
+
+    <div class="flex items-center gap-5">
+        <div class="relative cursor-pointer">
+            <i class="fa-solid fa-cart-shopping text-gray-700"></i>
+            <span class="absolute -top-2 -right-2 bg-orange-600 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center font-bold">0</span>
+        </div>
+        <a href="sign.html" class="bg-[#00AEEF] text-white px-6 py-2 rounded-md font-bold hover:bg-sky-500 transition">
+            Login
+        </a>
+    </div>
+</nav>
+
+    <header class="hero-gradient min-h-[70vh] flex items-center justify-center text-center text-white px-6">
+        <div class="max-w-4xl space-y-6">
+            <h2 class="text-orange-400 font-bold uppercase tracking-widest text-sm">Start Your Career</h2>
+            <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">Learn Digital Skills</h1>
+            <p class="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto">
+                With the help of our UI/UX program, you can create websites, mobile apps, and high-converting digital products.
+            </p>
+            <div class="pt-4">
+                <button class="bg-[#00AEEF] text-white px-10 py-4 rounded-md font-bold text-lg hover:scale-105 transition-transform shadow-lg shadow-sky-900/40">
+                <a href="Registeration.html" class="btn-main">Register and start now!</a>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-20 px-6 max-w-7xl mx-auto">
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group">
+                <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <i class="fa-solid fa-pen-nib text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">UX Research</h3>
+                <p class="text-gray-500">Master the art of user interviews, personas, and empathy mapping to build products people love.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group">
+                <div class="w-14 h-14 bg-orange-50 text-orange-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-orange-600 group-hover:text-white transition-colors">
+                    <i class="fa-solid fa-layer-group text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">UI Design</h3>
+                <p class="text-gray-500">Design stunning visuals using Figma. Learn typography, color theory, and modern grid systems.</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-xl transition-shadow group">
+                <div class="w-14 h-14 bg-green-50 text-green-600 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-green-600 group-hover:text-white transition-colors">
+                    <i class="fa-solid fa-mobile-screen-button text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">Prototyping</h3>
+                <p class="text-gray-500">Turn static designs into interactive flows. Test your ideas with real users before coding.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white -mt-16 relative z-10 max-w-5xl mx-auto px-6">
+        <div class="bg-white rounded-[2rem] shadow-2xl grid grid-cols-2 md:grid-cols-4 gap-8 p-10 border border-gray-100 text-center">
+            <div>
+                <h4 class="text-4xl font-extrabold text-gray-900">12k+</h4>
+                <p class="text-gray-500 text-sm font-medium mt-1">Active Students</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-extrabold text-gray-900">45+</h4>
+                <p class="text-gray-500 text-sm font-medium mt-1">Expert Mentors</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-extrabold text-gray-900">180+</h4>
+                <p class="text-gray-500 text-sm font-medium mt-1">Video Courses</p>
+            </div>
+            <div>
+                <h4 class="text-4xl font-extrabold text-gray-900">99%</h4>
+                <p class="text-gray-500 text-sm font-medium mt-1">Success Rate</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Choose Your Plan</h2>
+                <p class="text-gray-500">Affordable pricing for everyone to learn UI/UX.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-3xl border border-gray-200 hover:border-orange-500 transition-all">
+                    <h3 class="text-xl font-bold mb-2">Basic</h3>
+                    <div class="text-4xl font-extrabold mb-6">$49<span class="text-sm font-normal text-gray-400">/mo</span></div>
+                    <ul class="space-y-4 text-gray-600 mb-8">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Access to UI Basics</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Figma Files</li>
+                        <li><i class="fa-solid fa-xmark text-red-400 mr-2"></i> Mentor Support</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border-2 border-gray-900 font-bold hover:bg-gray-900 hover:text-white transition">Get Started</button>
+                </div>
+
+                <div class="bg-gray-900 p-8 rounded-3xl text-white transform scale-105 shadow-2xl relative">
+                    <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-orange-600 text-white text-xs px-4 py-1 rounded-full font-bold">MOST POPULAR</span>
+                    <h3 class="text-xl font-bold mb-2">Pro Academy</h3>
+                    <div class="text-4xl font-extrabold mb-6">$99<span class="text-sm font-normal text-gray-400">/mo</span></div>
+                    <ul class="space-y-4 text-gray-300 mb-8">
+                        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Unlimited Course Access</li>
+                        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> 1-on-1 Mentorship</li>
+                        <li><i class="fa-solid fa-check text-orange-500 mr-2"></i> Job Placement Help</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl bg-orange-600 font-bold hover:bg-orange-700 transition">Start Free Trial</button>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl border border-gray-200 hover:border-orange-500 transition-all">
+                    <h3 class="text-xl font-bold mb-2">Enterprise</h3>
+                    <div class="text-4xl font-extrabold mb-6">$299<span class="text-sm font-normal text-gray-400">/yr</span></div>
+                    <ul class="space-y-4 text-gray-600 mb-8">
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Team Training</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Custom Projects</li>
+                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i> Certificate of Completion</li>
+                    </ul>
+                    <button class="w-full py-3 rounded-xl border-2 border-gray-900 font-bold hover:bg-gray-900 hover:text-white transition">Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+    <div class="footer-container">
+        <div class="footer-col about">
+            <h3>About us</h3>
+            <p>OJ Technology offers professional training / services on Web Design / Development, Graphics Design, Video Editing, Mobile Apps Development, Digital Marketing and Motion Graphics. Our tools includes: HTML, CSS, Bootstrap, Javascript, ReactJS, NodeJS, Express, Firebase, MongoDB, ReactNative. We also offer training on Graphics Design using CorelDraw, Photoshop, Adobe Illustrator and InDesign. And also Train on Video Editing / Motion Graphics using Adobe Premier Pro and After Effect.</p>
+        </div>
+
+        <div class="footer-col links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active-link">Courses</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col recent">
+            <h3>Recent Courses</h3>
+            
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Fullstack Development Training...</a>
+                    <span><i class="far fa-clock"></i> June 17, 2024</span>
+                </div>
+                <img src="Images/Fullstack dev.png" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Video Editing Training With...</a>
+                    <span><i class="far fa-clock"></i> October 15, 2022</span>
+                </div>
+                <img src="Images/Pro.jpg" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Motion Graphics & VFX Training...</a>
+                    <span><i class="far fa-clock"></i> December 3, 2020</span>
+                </div>
+                <img src="Images/VFX.jpg" alt="Course">
+            </div>
+        </div>
+    </div>
+</footer>
+
+    <a href="https://wa.me/2348030955700" class="fixed bottom-8 right-8 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition-transform z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>

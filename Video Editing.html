@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJ Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link class="logo" rel="icon" type="image/png" href="Images/Logo1.jpeg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+            color: #00a8e8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            padding: 10px 20px;
+        }
+
+        .nav-item a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover > a {
+            color: #ff7e5f;
+        }
+
+        /* Dropdown Styling */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #fff;
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            padding: 10px 0;
+        }
+
+        .nav-item:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            color: #555;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .dropdown-item i {
+            margin-right: 15px;
+            width: 20px;
+            text-align: center;
+            color: #777;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            color: #00a8e8;
+        }
+
+        /* Right Side Actions */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 20px;
+            color: #333;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #ff7e5f;
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        .login-btn {
+            background: #00a8e8;
+            color: white;
+            padding: 8px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+         /* Top Bar */
+        .top-bar {
+            background: #0d1117;
+            color: white;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .logo-wrap {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo {
+    height: 50px; /* Adjust this to make the logo larger or smaller */
+    width: auto;  /* Maintains original aspect ratio */
+    display: block;
+}
+
+.hero {
+            position: relative;
+            height: 500px; /* Adjust height as needed */
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            /* Replace the URL below with your actual image path */
+            background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* The Blue Overlay */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(26, 54, 104, 0.85); /* Deep blue with transparency */
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        .btn-register {
+            display: inline-block;
+            background-color: #00a8e8;
+            color: white;
+            padding: 12px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn-register:hover {
+            background-color: #0086ba;
+        }
+
+        /* Content Sections */
+        .container {
+            padding: 4rem 10%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: #428030;
+            padding: 2rem;
+            border-radius: 10px;
+            border-bottom: 4px solid #00d4ff;
+        }
+
+        /* NEW SECTION: Software Section */
+        .software-section {
+            background-color: #5b9456;
+            padding: 4rem 10%;
+        }
+
+        .software-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .software-item h4 {
+            color: #750303;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+    background-color: #222b38;
+    color: #fff;
+    padding: 60px 10%;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr; /* Makes the middle column slightly narrower */
+    gap: 50px;
+}
+
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* About Section */
+.footer-col.about p {
+    line-height: 1.8;
+    color: #adb5bd;
+}
+
+/* Quick Links Section */
+.footer-col.links ul {
+    list-style: none;
+}
+
+.footer-col.links ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #adb5bd;
+    text-decoration: none;
+    border-bottom: 1px solid #2d3848;
+    transition: 0.3s;
+}
+
+.footer-col.links ul li a.active-link {
+    background-color: #00a2ed;
+    color: white;
+    border-bottom: none;
+}
+
+/* Recent Courses Section */
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d3848;
+}
+
+.recent-text a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.recent-text span {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.recent-item img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    margin-left: 15px;
+    border-left: 3px solid #00a2ed; /* Blue vertical line next to thumbnail */
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+}
+
+
+    </style>
+</head>
+<body>
+
+     <div class="top-bar">
+        <div>Enquiry? +2348030955700 | ojkebyte@gmail.com</div>
+        <div>
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-instagram" style="margin: 0 15px;"></i>
+            <i class="fab fa-whatsapp"></i>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <a href="#" class="logo-wrap">
+    <img src="Images/Logo1.jpeg" alt="Full-Stack Pilot" class="nav-logo">
+        </a>
+        </div>
+
+        <nav>
+            <ul>
+                <li class="nav-item"><a href="index.html">Home</a></li>
+                <li class="nav-item">
+                    <a href="#">Courses <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></a>
+                    <div class="dropdown">
+                        <a href="UX.html" class="dropdown-item"><i class="fa-solid fa-pen-nib"></i> UI/UX Design</a>
+                        <a href="Frontend.html" class="dropdown-item"><i class="fa-solid fa-code"></i> Frontend</a>
+                        <a href="Backend.html" class="dropdown-item"><i class="fa-solid fa-server"></i> Backend</a>
+                        <a href="Fullstack.html" class="dropdown-item"><i class="fa-solid fa-layer-group"></i> Fullstack Development</a>
+                        <a href="React.html" class="dropdown-item"><i class="fa-brands fa-react"></i> React</a>
+                        <a href="Node Js.html" class="dropdown-item"><i class="fa-brands fa-node-js"></i> Node JS</a>
+                        <a href="Python.html" class="dropdown-item"><i class="fa-brands fa-python"></i> Python Programming</a>
+                        <a href="Video Editing.html" class="dropdown-item"><i class="fa-solid fa-video"></i> Video Editing</a>
+                    </div>
+                </li>
+                <li class="nav-item"><a href="Contact.html">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <div class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </div>
+            <a href="sign.html" class="login-btn">Login</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Learn Video Editing</h1>
+            <p>Go from absolute beginner to paid professional working on real life projects</p>
+            <a href="Registeration.html" class="btn-register">Register and start now!</a>
+        </div>
+        </section>
+
+        <section id="basics" class="container">
+        <h2>Editing Fundamentals</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>The Rough Cut</h3>
+                <p>Learn how to structure your timeline and organize your primary footage for a clear narrative flow.</p>
+            </div>
+            <div class="card">
+                <h3>Color Grading</h3>
+                <p>Give your videos a cinematic look by correcting exposure and applying creative LUTs.</p>
+            </div>
+            <div class="card">
+                <h3>Sound Design</h3>
+                <p>Audio is 50% of the experience. Master EQ, background music, and foley effects.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="software-section">
+        <h2>Industry Standard Software</h2>
+        <div class="grid">
+            <div class="software-item">
+                <h4>DaVinci Resolve</h4>
+                <p>The ultimate tool for professional colorists and Hollywood-grade finishing.</p>
+            </div>
+            <div class="software-item">
+                <h4>Adobe Premiere Pro</h4>
+                <p>Versatile, industry-standard editing with deep integration for motion graphics.</p>
+            </div>
+            <div class="software-item">
+                <h4>Final Cut Pro</h4>
+                <p>Optimized for Apple hardware, offering lightning-fast rendering and magnetic timelines.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+    <div class="footer-container">
+        <div class="footer-col about">
+            <h3>About us</h3>
+            <p>OJ Technology offers professional training / services on Web Design / Development, Graphics Design, Video Editing, Mobile Apps Development, Digital Marketing and Motion Graphics. Our tools includes: HTML, CSS, Bootstrap, Javascript, ReactJS, NodeJS, Express, Firebase, MongoDB, ReactNative. We also offer training on Graphics Design using CorelDraw, Photoshop, Adobe Illustrator and InDesign. And also Train on Video Editing / Motion Graphics using Adobe Premier Pro and After Effect.</p>
+        </div>
+
+        <div class="footer-col links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active-link">Courses</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col recent">
+            <h3>Recent Courses</h3>
+            
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Fullstack Development Training...</a>
+                    <span><i class="far fa-clock"></i> June 17, 2024</span>
+                </div>
+                <img src="Images/Fullstack dev.png" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Video Editing Training With...</a>
+                    <span><i class="far fa-clock"></i> October 15, 2022</span>
+                </div>
+                <img src="Images/Pro.jpg" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Motion Graphics & VFX Training...</a>
+                    <span><i class="far fa-clock"></i> December 3, 2020</span>
+                </div>
+                <img src="Images/VFX.jpg" alt="Course">
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="whatsapp-float">
+    <a href="https://wa.me/2348030955700" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>

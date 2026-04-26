@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Programming | OJ Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link class="logo" rel="icon" type="image/png" href="Images/Logo1.jpeg">
+    <style>
+        :root {
+            --wa-green: #25d366;
+            --main-blue: #00acee;
+            --python-yellow: #ffde57;
+            --python-blue: #3776ab;
+            --text-dark: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Helvetica, sans-serif; }
+
+        /* Top Bar */
+        .top-bar {
+            background: #0d1117;
+            color: white;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo { font-weight: bold; font-size: 22px; display: flex; align-items: center; text-decoration: none; color: var(--text-dark); }
+        .logo span { color: #f39c12; margin-right: 10px; }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 500; }
+
+        /* Dropdown */
+        .dropdown { position: relative; }
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 260px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            top: 100%;
+            padding: 10px 0;
+        }
+        .dropdown:hover .dropdown-menu { display: block; }
+        .dropdown-menu a {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #444;
+            font-size: 14px;
+        }
+        .dropdown-menu a:hover { background: #f8f9fa; color: var(--main-blue); }
+
+        /* Hero Section with Python Background */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(13, 17, 23, 0.8), rgba(13, 17, 23, 0.8)), 
+                        url('http://googleusercontent.com/image_collection/image_retrieval/6081346009940486317_0');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 5%;
+        }
+        .hero h4 { color: var(--python-yellow); letter-spacing: 2px; margin-bottom: 15px; text-transform: uppercase; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; }
+        .hero p { max-width: 700px; font-size: 1.1rem; line-height: 1.6; opacity: 0.9; margin-bottom: 35px; }
+
+        .btn-main {
+            background: var(--main-blue);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Gallery Section */
+        .gallery-section { padding: 80px 5%; background: #ffffff; text-align: center; }
+        .gallery-section h2 { font-size: 32px; margin-bottom: 40px; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gallery-card {
+            height: 280px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+        .gallery-card:hover { transform: translateY(-5px); }
+        .gallery-card img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ... (keep your existing gallery styles) ... */
+
+    
+
+    .gallery-card:hover img {
+        filter: brightness(70%);
+    }
+
+        /* WhatsApp Button */
+        .wa-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--wa-green);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            text-decoration: none;
+            z-index: 1000;
+        }
+        .wa-btn i { color: white; font-size: 32px; }
+
+        .info-section { padding: 80px 10%; display: flex; align-items: center; gap: 50px; background: #fff; }
+        .info-text { flex: 1; }
+        .info-image { flex: 1; text-align: center; font-size: 150px; color: var(--python-blue); }
+        .py-badge { background: var(--python-yellow); color: #333; padding: 5px 15px; border-radius: 20px; font-weight: bold; font-size: 12px; }
+
+        .career-section {
+    background-color: #f9f9f9;
+    padding: 60px 20px;
+    margin-top: 50px;
+    border-top: 1px solid #eee;
+}
+
+.section-title {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.info-item {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    border-bottom: 4px solid #f3a033; /* Matches the orange theme */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.info-item h3 {
+    margin: 15px 0;
+    color: #222;
+}
+
+.info-item p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.icon {
+    font-size: 2.5rem;
+}
+
+ footer {
+    background-color: #222b38;
+    color: #fff;
+    padding: 60px 10%;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr; /* Makes the middle column slightly narrower */
+    gap: 50px;
+}
+
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* About Section */
+.footer-col.about p {
+    line-height: 1.8;
+    color: #adb5bd;
+}
+
+/* Quick Links Section */
+.footer-col.links ul {
+    list-style: none;
+}
+
+.footer-col.links ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #adb5bd;
+    text-decoration: none;
+    border-bottom: 1px solid #2d3848;
+    transition: 0.3s;
+}
+
+.footer-col.links ul li a.active-link {
+    background-color: #00a2ed;
+    color: white;
+    border-bottom: none;
+}
+
+/* Recent Courses Section */
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d3848;
+}
+
+.recent-text a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.recent-text span {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.recent-item img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    margin-left: 15px;
+    border-left: 3px solid #00a2ed; /* Blue vertical line next to thumbnail */
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Styling for the new logo */
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo {
+    height: 50px; /* Adjust this to make the logo larger or smaller */
+    width: auto;  /* Maintains original aspect ratio */
+    display: block;
+}
+
+/* Ensure the navbar container aligns everything correctly */
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 20px; /* Slight padding adjustment for the logo height */
+}
+
+/* Updated Nav Links to align with the taller logo */
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+}
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>Enquiry? +2348030955700 | ojkebyte@gmail.com</div>
+        <div>
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-instagram" style="margin: 0 15px;"></i>
+            <i class="fab fa-whatsapp"></i>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">
+        <a href="#" class="logo-wrap">
+    <img src="Images/Logo1.jpeg" alt="Full-Stack Pilot" class="nav-logo">
+        </a>
+    </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#" style="color: #f39c12;">Courses ▾</a>
+                <div class="dropdown-menu">
+                    <a href="UX.html"><i class="fas fa-pen-nib"></i>UI/UX Design</a>
+                    <a href="Frontend.html"><i class="fas fa-code"></i>Frontend</a>
+                    <a href="Backend.html"><i class="fas fa-database"></i>Backend</a>
+                    <a href="Fullstack.html"><i class="fas fa-layer-group"></i>Fullstack Development</a>
+                    <a href="React.html"><i class="fab fa-react"></i>React</a>
+                    <a href="Node Js.html"><i class="fab fa-node-js"></i>Node JS</a>
+                    <a href="Python.html"><i class="fab fa-python"></i>Python Programming</a>
+                    <a href="Video Editing.html"><i class="fas fa-video"></i> Video Editing</a>
+                </div>
+            </li>
+            <li><a href="Contact.html">Contact Us</a></li>
+        </ul>
+        <a href="sign.html" class="btn-main" style="padding: 10px 25px; font-size: 14px;">Login</a>
+    </nav>
+
+    <section class="hero">
+        <h4>Future-Proof Your Career</h4>
+        <h1>Master Python Programming</h1>
+        <p>Join the academy where we turn beginners into world-class developers. Learn the language that powers Google, Netflix, and NASA.</p>
+        <a href="Registeration.html" class="btn-main">Register and start now!</a>
+    </section>
+
+    <section class="info-section">
+        <div class="info-image">
+            <i class="fab fa-python"></i>
+        </div>
+        <div class="info-text">
+            <span class="py-badge">#1 RANKED LANGUAGE</span>
+            <h2 style="font-size: 32px; margin: 15px 0;">Why Learn Python?</h2>
+            <p style="color: #666; line-height: 1.8; margin-bottom: 20px;">
+                Python is known for its simple, readable syntax that looks just like English. This makes it the perfect first language for beginners, while still being powerful enough for companies like Google, NASA, and Netflix.
+            </p>
+            <p style="color: #666; line-height: 1.8;">
+                From automating boring tasks to building complex machine learning models, Python is the "Swiss Army Knife" of the digital age.
+            </p>
+        </div>
+    </section>
+
+    <section class="gallery-section">
+    <h4 style="color: #f39c12; margin-bottom: 10px;">STUDENT LIFE</h4>
+    <h2>Our Python Learning Community</h2>
+    <div class="gallery-grid">
+        
+        <a href="#" class="gallery-link" target="_blank">
+            <div class="gallery-card">
+                <img src="Images/python.jpg" alt="Student coding">
+            </div>
+        </a>
+
+        <a href="#" class="gallery-link" target="_blank">
+            <div class="gallery-card">
+                <img src="Images/python1.jpg" alt="Classroom learning">
+            </div>
+        </a>
+
+        <a href="#" class="gallery-link" target="_blank">
+            <div class="gallery-card">
+                <img src="Images/python2.jpg" alt="Python group project">
+            </div>
+        </a>
+
+        <a href="#" class="gallery-link" target="_blank">
+            <div class="gallery-card">
+                <img src="Images/python3.jpg" alt="Tech training">
+            </div>
+        </a>
+
+    </div>
+</section>
+
+<section class="career-section">
+        <h2 class="section-title">Where Python Takes You</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="icon">📊</div>
+                <h3>Data Analytics</h3>
+                <p>Learn to process massive datasets and create stunning visualizations with Pandas and Matplotlib.</p>
+            </div>
+            <div class="info-item">
+                <div class="icon">🤖</div>
+                <h3>AI & Machine Learning</h3>
+                <p>Build intelligent systems and predictive models using industry-standard tools like TensorFlow.</p>
+            </div>
+            <div class="info-item">
+                <div class="icon">🌐</div>
+                <h3>Web Development</h3>
+                <p>Create robust back-end systems for websites using the Django and Flask frameworks.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="whatsapp-float">
+    <a href="https://wa.me/2348030955700" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</div>
+
+    <footer>
+    <div class="footer-container">
+        <div class="footer-col about">
+            <h3>About us</h3>
+            <p>OJ Technology offers professional training / services on Web Design / Development, Graphics Design, Video Editing, Mobile Apps Development, Digital Marketing and Motion Graphics. Our tools includes: HTML, CSS, Bootstrap, Javascript, ReactJS, NodeJS, Express, Firebase, MongoDB, ReactNative. We also offer training on Graphics Design using CorelDraw, Photoshop, Adobe Illustrator and InDesign. And also Train on Video Editing / Motion Graphics using Adobe Premier Pro and After Effect.</p>
+        </div>
+
+        <div class="footer-col links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active-link">Courses</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col recent">
+            <h3>Recent Courses</h3>
+            
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Fullstack Development Training...</a>
+                    <span><i class="far fa-clock"></i> June 17, 2024</span>
+                </div>
+                <img src="Images/Fullstack dev.png" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Video Editing Training With...</a>
+                    <span><i class="far fa-clock"></i> October 15, 2022</span>
+                </div>
+                <img src="Images/Pro.jpg" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Motion Graphics & VFX Training...</a>
+                    <span><i class="far fa-clock"></i> December 3, 2020</span>
+                </div>
+                <img src="Images/VFX.jpg" alt="Course">
+            </div>
+        </div>
+    </div>
+</footer>
+
+    
+
+</body>
+</html>

@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fullstack Development | OJ Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link class="logo" rel="icon" type="image/png" href="Images/Logo1.jpeg">
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Info Bar */
+.info-bar {
+    background: #0f172a;
+    color: white;
+    font-size: 12px;
+    padding: 8px 0;
+}
+
+.contact span { margin-right: 15px; }
+.socials i { margin-left: 10px; cursor: pointer; }
+
+/* Navbar */
+.navbar {
+    background: white;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo { display: flex; align-items: center; font-weight: bold; font-size: 22px; }
+.logo-icon { 
+    background: #ff7e5f; 
+    color: white; 
+    padding: 5px 8px; 
+    border-radius: 5px; 
+    margin-right: 10px; 
+}
+
+.nav-links { list-style: none; display: flex; gap: 25px; }
+.nav-links a { text-decoration: none; color: #444; font-weight: 500; font-size: 15px; }
+
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.cart-icon { position: relative; font-size: 20px; color: #444; }
+.badge {
+    position: absolute;
+    top: -8px; right: -10px;
+    background: #ff7e5f;
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 50%;
+}
+
+.login-btn {
+    background: #00aeef;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), 
+                url('hero-bg.jpg') center/cover no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.subtitle { color: #ff7e5f; font-weight: bold; letter-spacing: 1px; font-size: 14px; }
+
+.hero h1 { font-size: 70px; margin: 10px 0; font-weight: 700; }
+
+.hero p { font-size: 18px; color: #cbd5e1; margin-bottom: 30px; line-height: 1.6; }
+
+.cta-button {
+    background: #00aeef;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 174, 239, 0.3);
+}
+
+/* Floating WhatsApp */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Container for the dropdown */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Dropdown Menu (Hidden by default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 240px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.1);
+    z-index: 1000;
+    border-radius: 8px;
+    padding: 10px 0;
+    margin-top: 10px; /* Space between nav and menu */
+    list-style: none;
+}
+
+/* Links inside the dropdown */
+.dropdown-content li a {
+    color: #555;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+/* Icon styling inside menu */
+.dropdown-content li a i {
+    margin-right: 15px;
+    width: 20px;
+    color: #888;
+    font-size: 16px;
+}
+
+/* Hover effect on dropdown links */
+.dropdown-content li a:hover {
+    background-color: #f8f9fa;
+    color: #00aeef;
+}
+
+/* Show the dropdown menu on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Change 'Courses' text color on hover */
+.dropdown:hover .dropbtn {
+    color: #ff7e5f;
+}
+
+.login-btn {
+    background: #00aeef;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: bold;
+    text-decoration: none; /* Removes the link underline */
+    display: inline-block; /* Allows padding to work correctly */
+    cursor: pointer;
+}
+
+.cta-button {
+    background: #00aeef;
+    color: white;
+    padding: 15px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 174, 239, 0.3);
+    
+    /* Add these three lines */
+    text-decoration: none; /* Removes the underline */
+    display: inline-block; /* Allows padding and height to work */
+    transition: background 0.3s ease; /* Makes the hover smoother */
+}
+
+/* Optional: Add a hover effect to make it feel interactive */
+.cta-button:hover {
+    background: #0088cc;
+    text-decoration: none;
+    color: white;
+}
+
+/* Styling for the new logo */
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo {
+    height: 50px; /* Adjust this to make the logo larger or smaller */
+    width: auto;  /* Maintains original aspect ratio */
+    display: block;
+}
+
+/* Ensure the navbar container aligns everything correctly */
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 20px; /* Slight padding adjustment for the logo height */
+}
+
+/* Updated Nav Links to align with the taller logo */
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+}
+
+.contain {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+.grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        h1 { margin: 0; font-size: 3rem; }
+        h2 { color: var(--primary); }
+        
+        .tag {
+            display: inline-block;
+            background: #334155;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .register-link {
+  /* Layout & Shape */
+  display: inline-block;
+  padding: 16px 40px;
+  border-radius: 8px;
+  
+  /* Colors */
+  background-color: #00aeef;
+  color: #ffffff;
+  
+  /* Text Styling */
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  text-decoration: none; /* Removes the default underline */
+  
+  /* The "Glow" effect from the image */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  
+  /* Smooth interaction */
+  transition: all 0.3s ease;
+}
+
+.register-link:hover {
+  background-color: #0098d4;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+  transform: translateY(-1px);
+}
+
+ footer {
+    background-color: #222b38;
+    color: #fff;
+    padding: 60px 10%;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr; /* Makes the middle column slightly narrower */
+    gap: 50px;
+}
+
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* About Section */
+.footer-col.about p {
+    line-height: 1.8;
+    color: #adb5bd;
+}
+
+/* Quick Links Section */
+.footer-col.links ul {
+    list-style: none;
+}
+
+.footer-col.links ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #adb5bd;
+    text-decoration: none;
+    border-bottom: 1px solid #2d3848;
+    transition: 0.3s;
+}
+
+.footer-col.links ul li a.active-link {
+    background-color: #00a2ed;
+    color: white;
+    border-bottom: none;
+}
+
+/* Recent Courses Section */
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d3848;
+}
+
+.recent-text a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.recent-text span {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.recent-item img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    margin-left: 15px;
+    border-left: 3px solid #00a2ed; /* Blue vertical line next to thumbnail */
+}
+
+/* Styling for the new logo */
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo {
+    height: 50px; /* Adjust this to make the logo larger or smaller */
+    width: auto;  /* Maintains original aspect ratio */
+    display: block;
+}
+
+/* Ensure the navbar container aligns everything correctly */
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 20px; /* Slight padding adjustment for the logo height */
+}
+
+/* Updated Nav Links to align with the taller logo */
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+}
+    </style>
+</head>
+<body>
+
+    <div class="info-bar">
+        <div class="container">
+            <div class="contact">
+                <span>Enquiry? +2348030955700</span>
+                <span>ojkebyte@gmail.com</span>
+            </div>
+            <div class="socials">
+                <i class="fab fa-facebook-f"></i>
+                <i class="fab fa-instagram"></i>
+                <i class="fab fa-whatsapp"></i>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+    <div class="container">
+        <div class="logo">
+           <a href="#" class="logo-wrap">
+    <img src="Images/Logo1.jpeg" alt="Full-Stack Pilot" class="nav-logo">
+        </a>
+        </div>
+        
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            
+            <li class="dropdown">
+                <a href="#" class="dropbtn">Courses <i class="fa fa-chevron-down"></i></a>
+                <ul class="dropdown-content">
+                    <li><a href="UX.html"><i class="fas fa-drafting-compass"></i> UI/UX Design</a></li>
+                    <li><a href="Frontend.html"><i class="fas fa-code"></i>Frontend</a></li>
+                    <li><a href="Backend.html"><i class="fas fa-server"></i>Backend</a></li>
+                    <li><a href="Fullstack.html"><i class="fas fa-layer-group"></i>Fullstack Development</a></li>
+                    <li><a href="React.html"><i class="fab fa-react"></i>React</a></li>
+                    <li><a href="Node Js.html"><i class="fab fa-node-js"></i>Node JS</a></li>
+                    <li><a href="Python.html"><i class="fab fa-python"></i>Python Programming</a></li>
+                    <li><a href="Video Editing.html"><i class="fas fa-video"></i> Video Editing</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="Contact.html">Contact Us</a></li>
+        </ul>
+
+        <div class="nav-right">
+            <div class="cart-icon">
+                <i class="fa fa-shopping-cart"></i>
+                <span class="badge">0</span>
+            </div>
+            <a href="sign.html" class="login-btn">Login</a>
+        </div>
+    </div>
+</nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="subtitle">START YOUR CAREER</span>
+            <h1>Learn Digital Skills</h1>
+            <p>With the help of our UI/UX program, you can create websites, mobile <br> apps, and high-converting digital products.</p>
+            <a href="Register.html" class="cta-button">Register and start now!</a>
+        </div>
+    </section>
+
+    
+    <header>
+        <h1>Fullstack Development</h1>
+        <p>Mastering the Front, the Back, and Everything In-Between</p>
+    </header>
+
+    <div class="contain">
+        <section>
+            <h2>The Architecture</h2>
+            <p>Fullstack development involves the complete cycle of a web application. From the pixels on the screen to the data in the cloud.</p>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Frontend</h3>
+                <p>The user-facing side. Focuses on responsiveness, accessibility, and visual logic.</p>
+                <div>
+                    <span class="tag">React</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Tailwind CSS</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Backend</h3>
+                <p>The server-side. Handles business logic, authentication, and API management.</p>
+                <div>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">Go</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Data & DevOps</h3>
+                <p>The foundation. Storing information securely and deploying to the cloud.</p>
+                <div>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">AWS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <a href="Fake Data Base.html" class="register-link">An example of fullstack.</a>
+
+    <a href="https://wa.me/2348030955700" class="whatsapp-btn">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+    <div class="footer-container">
+        <div class="footer-col about">
+            <h3>About us</h3>
+            <p>OJ Technology offers professional training / services on Web Design / Development, Graphics Design, Video Editing, Mobile Apps Development, Digital Marketing and Motion Graphics. Our tools includes: HTML, CSS, Bootstrap, Javascript, ReactJS, NodeJS, Express, Firebase, MongoDB, ReactNative. We also offer training on Graphics Design using CorelDraw, Photoshop, Adobe Illustrator and InDesign. And also Train on Video Editing / Motion Graphics using Adobe Premier Pro and After Effect.</p>
+        </div>
+
+        <div class="footer-col links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active-link">Courses</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col recent">
+            <h3>Recent Courses</h3>
+            
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Fullstack Development Training...</a>
+                    <span><i class="far fa-clock"></i> June 17, 2024</span>
+                </div>
+                <img src="Images/Fullstack dev.png" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Video Editing Training With...</a>
+                    <span><i class="far fa-clock"></i> October 15, 2022</span>
+                </div>
+                <img src="Images/Pro.jpg" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Motion Graphics & VFX Training...</a>
+                    <span><i class="far fa-clock"></i> December 3, 2020</span>
+                </div>
+                <img src="Images/VFX.jpg" alt="Course">
+            </div>
+        </div>
+    </div>
+</footer>
+    </script>
+</body>
+</html>

@@ -1,0 +1,665 @@
+/* General Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Top Bar */
+.top-bar {
+    background: #222;
+    color: #ccc;
+    padding: 8px 10%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.top-bar .social-icons i {
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+/* Header & Nav */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10%;
+    background: #fff;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #555;
+    margin: 0 15px;
+    font-weight: 500;
+}
+
+.active { color: #00a2ed; }
+
+.nav-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.btn-start {
+    background: #00a2ed;
+    color: white;
+    padding: 10px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Hero Section */
+.hero {
+    position: relative;
+    height: 80vh;
+    overflow: hidden; /* Hides the images not currently in view */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    font-weight: 300;
+    line-height: 1.4;
+}
+
+.btn-register {
+    background: #00a2ed;
+    color: white;
+    padding: 15px 40px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 35px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+}
+
+/* Slide section */
+.slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out; /* Smooth fade effect */
+    z-index: 1;
+}
+
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10; /* Ensures text is always on top */
+    text-align: center;
+}
+
+/* Dots Styling */
+.slider-dots {
+    position: absolute;
+    bottom: 20px;
+    z-index: 10;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.dot.active {
+    background-color: #00a2ed;
+}
+
+/* Features Bar */
+.features {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 60px 10%;
+    background: #fff;
+}
+
+.feature-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Vertical Dividers */
+.feature-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 10%;
+    height: 80%;
+    width: 1px;
+    background-color: #eee; /* Thin light gray line */
+}
+
+.icon-circle {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    background: linear-gradient(135deg, #fff 0%, #f9f9f9 100%);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+}
+
+.icon-circle i {
+    font-size: 30px;
+    color: #00a2ed; /* Matching the "Start Now" button color */
+}
+
+.feature-item p {
+    font-weight: bold;
+    color: #333;
+    font-size: 1rem;
+}
+
+/* Heading Style */
+.section-title {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    color: #1a2b48;
+    font-weight: 300; /* Light weight as seen in the image */
+}
+
+/* Courses Grid */
+.courses-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 0 10% 60px 10%;
+    background-color: #fcfcfc;
+}
+
+/* Individual Card Styling */
+.course-card {
+    background: #fff;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Subtle shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-card:hover {
+    transform: translateY(-10px); /* Lift effect on hover */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.course-img img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Keeps images from looking stretched */
+    display: block;
+}
+
+.course-content {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-content h3 {
+    font-size: 1.4rem;
+    color: #444;
+    line-height: 1.3;
+    margin-bottom: 15px;
+    font-weight: 400;
+}
+
+.course-content p {
+    color: #777;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Read More Link */
+.course-footer {
+    margin-top: auto;
+    text-align: right;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 15px;
+}
+
+.read-more {
+    text-decoration: none;
+    color: #00a2ed;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.read-more i {
+    margin-right: 5px;
+    font-size: 0.8rem;
+}
+
+/* Testimonials Section Styling */
+.testimonials {
+    background-color: #f8f9fa;
+    padding: 60px 10%;
+    text-align: center;
+}
+
+.testimonial-slider-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.testimonial-bar {
+    width: 100%;
+    max-width: 1100px;
+    height: 80px; /* Adjust based on content */
+    background: white;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+/* CTA Banner Styling */
+.cta-banner {
+    background-color: #f1f3f5;
+    padding: 40px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #e9ecef;
+}
+
+.cta-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.8rem;
+    color: #333;
+    font-weight: 300;
+}
+
+.cta-left i {
+    color: #00a2ed;
+}
+
+.btn-register-bottom {
+    background: #00a2ed;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background 0.3s ease;
+}
+
+.btn-register-bottom:hover {
+    background: #0081bd;
+}
+
+/* Mobile Responsiveness for the Banner */
+@media (max-width: 768px) {
+    .cta-banner {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+    .cta-left {
+        font-size: 1.4rem;
+        justify-content: center;
+    }
+}
+
+footer {
+    background-color: #222b38;
+    color: #fff;
+    padding: 60px 10%;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr; /* Makes the middle column slightly narrower */
+    gap: 50px;
+}
+
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* About Section */
+.footer-col.about p {
+    line-height: 1.8;
+    color: #adb5bd;
+}
+
+/* Quick Links Section */
+.footer-col.links ul {
+    list-style: none;
+}
+
+.footer-col.links ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #adb5bd;
+    text-decoration: none;
+    border-bottom: 1px solid #2d3848;
+    transition: 0.3s;
+}
+
+.footer-col.links ul li a.active-link {
+    background-color: #00a2ed;
+    color: white;
+    border-bottom: none;
+}
+
+/* Recent Courses Section */
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d3848;
+}
+
+.recent-text a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.recent-text span {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.recent-item img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    margin-left: 15px;
+    border-left: 3px solid #00a2ed; /* Blue vertical line next to thumbnail */
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Position the parent so the submenu knows where to sit */
+nav ul li {
+    position: relative;
+    display: inline-block;
+}
+
+/* Hide the dropdown menu by default */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%; /* Sits exactly below the 'Courses' text */
+    left: 0;
+    background-color: #fff;
+    min-width: 220px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    z-index: 100;
+    list-style: none;
+    padding: 0;
+    border-top: 2px solid #00a2ed; /* Blue accent top border */
+}
+
+/* Show the menu when hovering over the parent 'li' */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* Styling the links inside the dropdown */
+.dropdown-menu li {
+    width: 100%;
+    border-bottom: 1px solid #f1f1f1;
+}
+
+.dropdown-menu li a {
+    color: #666 !important; /* Grey text as seen in your image */
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 15px;
+    font-weight: 400;
+    transition: background 0.3s;
+}
+
+/* Hover effect for submenu items */
+.dropdown-menu li a:hover {
+    background-color: #f9f9f9;
+    color: #00a2ed !important; /* Changes text to blue on hover */
+}
+
+    /* Header main */
+.main-header {
+    display: flex;
+    align-items: center; /* Centers items vertically */
+    justify-content: space-between; /* Pushes logo left and nav right */
+    padding: 10px 5%;
+    background-color: #fff;
+}
+
+.logo img {
+    height: 50px; /* Adjust based on your logo size */
+    width: auto;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 30px; /* Space between menu links and icons */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.start-btn {
+    background-color: #00aeef;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.slap {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* Matches the style of your uploaded image */
+        .title {
+            font-weight: 300;
+            color: #1a4a7a;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .comment-box {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+            text-align: left;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .comment-box:hover {
+            transform: translateY(-2px);
+            border-color: #ccd6e0;
+        }
+
+        .student-name {
+            font-weight: bold;
+            color: #333;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .comment-text {
+            color: #555;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .date {
+            font-size: 0.8rem;
+            color: #999;
+            float: right;
+        }
+
+        /* The Input Section */
+        .input-area {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #d1d9e0;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        button {
+            width: 100%;
+            background-color: #1a4a7a;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #13365a;
+        }
+
+        /* The Display Section */
+        #comment-list {
+            display: flex;
+            flex-direction: column; /* Newest comments is down */
+        }
+
+        .comment-box {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .student-name {
+            font-weight: bold;
+            color: #333;
+            display: block;
+        }
+
+        .comment-text {
+            color: #555;
+            margin-top: 5px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }

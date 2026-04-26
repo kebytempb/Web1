@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Node JS | OJ Technology</title>
+    <link rel="stylesheet" href="style.css">
+    <link class="logo" rel="icon" type="image/png" href="Images/Logo1.jpeg">
+    <style>
+        /* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar Styling */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: white;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+}
+
+.navbar ul li {
+    margin: 0 15px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.btn-login {
+    background-color: #00aeef;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Hero Section Styling */
+.hero {
+    height: 90vh;
+    background: url('your-background-image.jpg') no-repeat center center/cover;
+    position: relative;
+    color: white;
+    text-align: center;
+}
+
+/* The dark tint over the image */
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.6); /* Adjust transparency here */
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 20px;
+}
+
+.subtitle {
+    color: #f39c12;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.btn-register {
+    background-color: #00aeef;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-register:hover {
+    background-color: #0089bc;
+}
+
+/* Dropdown Container */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+/* Style for the 'Courses' link */
+.dropbtn {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    padding-bottom: 20px; /* Gives space for hovering */
+}
+
+/* The actual menu (hidden by default) */
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 220px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    z-index: 100;
+    border-radius: 8px;
+    padding: 10px 0;
+    margin-top: 10px;
+    text-align: left;
+}
+
+/* Links inside the dropdown */
+.dropdown-content a {
+    color: #555;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+/* Icon spacing */
+.dropdown-content a .icon {
+    margin-right: 15px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Hover effect for items */
+.dropdown-content a:hover {
+    background-color: #f1f1f1;
+    color: #00aeef;
+}
+
+/* SHOW the menu when hovering over the parent 'li' */
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* Change 'Courses' text color on hover */
+.dropdown:hover .dropbtn {
+    color: #ff8c00; /* Orange color from your screenshot */
+}
+
+.info-section {
+    padding: 80px 50px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    color: #333;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.info-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    border-bottom: 4px solid #00aeef; /* Matching your blue theme */
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.info-card h3 {
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.info-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+.pricing-section {
+    padding: 80px 50px;
+    background-color: #ffffff;
+    text-align: center;
+}
+
+.pricing-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.pricing-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    padding: 40px;
+    width: 320px;
+    position: relative;
+    transition: 0.3s;
+}
+
+/* Highlight the Pro Plan */
+.pricing-card.featured {
+    border: 2px solid #00aeef;
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.popular-badge {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff8c00; /* Orange from your dropdown */
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.price {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #333;
+}
+
+.price span {
+    font-size: 1rem;
+    color: #888;
+}
+
+.plan-features {
+    list-style: none;
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.plan-features li {
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid #00aeef;
+    color: #00aeef;
+    padding: 12px 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+}
+
+.image-gallery {
+    padding: 60px 50px;
+    background-color: #fff;
+    text-align: center;
+}
+
+.gallery-grid {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.img-container {
+    flex: 1;
+    min-width: 250px;
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 10px;
+    transition: box-shadow 0.3s ease;
+}
+
+.img-container img {
+    width: 100%; /* Makes image fill the container */
+    max-width: 200px; /* Limits the size so it doesn't get too big */
+    height: auto;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.img-container:hover img {
+    transform: scale(1.1); /* Slight zoom when you hover */
+}
+
+.img-container:hover {
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.img-container p {
+    color: #444;
+    font-weight: 500;
+}
+
+footer {
+    background-color: #222b38;
+    color: #fff;
+    padding: 60px 10%;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr; /* Makes the middle column slightly narrower */
+    gap: 50px;
+}
+
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* About Section */
+.footer-col.about p {
+    line-height: 1.8;
+    color: #adb5bd;
+}
+
+/* Quick Links Section */
+.footer-col.links ul {
+    list-style: none;
+}
+
+.footer-col.links ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #adb5bd;
+    text-decoration: none;
+    border-bottom: 1px solid #2d3848;
+    transition: 0.3s;
+}
+
+.footer-col.links ul li a.active-link {
+    background-color: #00a2ed;
+    color: white;
+    border-bottom: none;
+}
+
+/* Recent Courses Section */
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d3848;
+}
+
+.recent-text a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.recent-text span {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.recent-item img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    margin-left: 15px;
+    border-left: 3px solid #00a2ed; /* Blue vertical line next to thumbnail */
+}
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+           <a href="#" class="logo-wrap">
+    <img src="Images/Logo1.jpeg" alt="Full-Stack Pilot" class="nav-logo">
+        </a>
+        </div>
+
+        <nav>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        
+        <li class="dropdown">
+            <a href="#" class="dropbtn">Courses <span class="arrow">⌄</span></a>
+            <div class="dropdown-content">
+                <a href="UX.html"><span class="icon">✏️</span> UI/UX Design</a>
+                <a href="Frontend.html"><span class="icon">&lt;/&gt;</span> Frontend</a>
+                <a href="Backend.html"><span class="icon">📂</span> Backend</a>
+                <a href="Fullstack.html"><span class="icon">🥞</span> Fullstack Development</a>
+                <a href="React.html"><span class="icon">⚛️</span> React</a>
+                <a href="Node Js.html"><span class="icon">⬢</span> Node JS</a>
+                <a href="Python.html"><span class="icon">🐍</span> Python Programming</a>
+                <a href="Video Editing.html"><span class="icon">📹</span> Video Editing</a>
+            </div>
+        </li>
+
+        <li><a href="Contact.html">Contact Us</a></li>
+    </ul>
+</nav>
+        <div class="nav-right">
+            <span class="cart-icon">🛒</span>
+            <a href="sign.html" class="btn-login">Login</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <p class="subtitle">START YOUR CAREER</p>
+                <h1>Master Node JS</h1>
+                <p class="description">
+                    Node.js is a runtime environment that lets you run JavaScript on the server
+                </p>
+                <a href="Registeration.html" class="btn-register">Register and start now!</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+    <div class="container">
+        <h2 class="section-title">Why Learn Node.js?</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="card-icon">🚀</div>
+                <h3>High Performance</h3>
+                <p>Built on Chrome's V8 engine, Node.js compiles JavaScript directly to native machine code for incredible speed.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">🔄</div>
+                <h3>Non-Blocking I/O</h3>
+                <p>Node uses an event-driven model that allows it to handle thousands of concurrent connections on a single thread.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">📦</div>
+                <h3>NPM Ecosystem</h3>
+                <p>Access the world's largest software registry with millions of packages to speed up your development process.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing-section">
+    <div class="container">
+        <h2 class="section-title">Choose Your Path</h2>
+        <div class="pricing-grid">
+            
+            <div class="pricing-card">
+                <div class="plan-header">
+                    <h3>Frontend Starter</h3>
+                    <p class="price">$49<span>/mo</span></p>
+                </div>
+                <ul class="plan-features">
+                    <li>✅ HTML5 & CSS3 Essentials</li>
+                    <li>✅ Responsive Design</li>
+                    <li>✅ JavaScript Basics</li>
+                    <li>❌ Node.js Backend</li>
+                </ul>
+                <button class="btn-outline">Select Plan</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="popular-badge">MOST POPULAR</div>
+                <div class="plan-header">
+                    <h3>Fullstack Pro</h3>
+                    <p class="price">$99<span>/mo</span></p>
+                </div>
+                <ul class="plan-features">
+                    <li>✅ Everything in Starter</li>
+                    <li>✅ Advanced React.js</li>
+                    <li>✅ **Node.js & Express**</li>
+                    <li>✅ Database Integration</li>
+                </ul>
+                <button class="btn-register">Get Started</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="image-gallery">
+    <div class="container">
+        <h2 class="section-title">Node.js Visuals</h2>
+        <div class="gallery-grid">
+            
+            <div class="img-container">
+                <img src="https://nodejs.org/static/images/logo.svg" alt="Node.js Logo">
+                <p>Official Node.js Runtime Logo</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-container">
+        <div class="footer-col about">
+            <h3>About us</h3>
+            <p>OJ Technology offers professional training / services on Web Design / Development, Graphics Design, Video Editing, Mobile Apps Development, Digital Marketing and Motion Graphics. Our tools includes: HTML, CSS, Bootstrap, Javascript, ReactJS, NodeJS, Express, Firebase, MongoDB, ReactNative. We also offer training on Graphics Design using CorelDraw, Photoshop, Adobe Illustrator and InDesign. And also Train on Video Editing / Motion Graphics using Adobe Premier Pro and After Effect.</p>
+        </div>
+
+        <div class="footer-col links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active-link">Courses</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col recent">
+            <h3>Recent Courses</h3>
+            
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Fullstack Development Training...</a>
+                    <span><i class="far fa-clock"></i> June 17, 2024</span>
+                </div>
+                <img src="Images/Fullstack dev.png" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Video Editing Training With...</a>
+                    <span><i class="far fa-clock"></i> October 15, 2022</span>
+                </div>
+                <img src="Images/Pro.jpg" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Motion Graphics & VFX Training...</a>
+                    <span><i class="far fa-clock"></i> December 3, 2020</span>
+                </div>
+                <img src="Images/VFX.jpg" alt="Course">
+            </div>
+        </div>
+    </div>
+</footer>
+
+<a href="https://wa.me/2348030955700" class="fixed bottom-8 right-8 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition-transform z-50">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>

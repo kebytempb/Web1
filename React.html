@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React | OJ Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link class="logo" rel="icon" type="image/png" href="Images/Logo1.jpeg">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+        /* Top Black Bar */
+        .top-bar {
+            background: #0d1117;
+            color: white;
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+        .top-links i { margin-left: 15px; cursor: pointer; }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-weight: bold; font-size: 22px; display: flex; align-items: center; color: #333; }
+        .logo i { color: #f39c12; margin-right: 10px; }
+        
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { text-decoration: none; color: #333; font-weight: 500; transition: 0.3s; }
+        .courses-link { color: #f39c12 !important; }
+
+        /* Dropdown Logic */
+        .dropdown { position: relative; }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 240px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-radius: 8px;
+            top: 100%;
+            left: 0;
+            padding: 10px 0;
+        }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: #444;
+            gap: 15px;
+        }
+        .dropdown-content a i { width: 20px; text-align: center; color: #555; }
+        .dropdown-content a:hover { background: #f8f9fa; color: #00acee; }
+
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(45, 52, 71, 0.85), rgba(45, 52, 71, 0.85)), 
+                        url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1352&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 10%;
+        }
+        .hero h4 { color: #f39c12; letter-spacing: 2px; margin-bottom: 15px; font-size: 14px; }
+        .hero h1 { font-size: 4rem; margin-bottom: 20px; }
+        .hero p { max-width: 800px; font-size: 1.2rem; line-height: 1.6; opacity: 0.9; margin-bottom: 40px; }
+        .btn-reg { background: #00acee; color: white; padding: 16px 32px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 18px; }
+
+        /* Floating WhatsApp Icon */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25d366;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 35px;
+            box-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+            text-decoration: none;
+            z-index: 9999;
+        }
+
+        /* New styles for the React Explanation Section */
+    .info-section {
+        padding: 80px 10px;
+        background: #ffffff;
+        text-align: center;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        text-align: left;
+    }
+
+    .info-text {
+        flex: 1;
+    }
+
+    .info-text h2 {
+        font-size: 32px;
+        color: #0d1117;
+        margin-bottom: 20px;
+    }
+
+    .info-text p {
+        font-size: 17px;
+        line-height: 1.8;
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    .react-badge {
+        display: inline-block;
+        background: #61dafb;
+        color: #20232a;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .info-image {
+        flex: 1;
+        text-align: center;
+    }
+
+    .info-image i {
+        font-size: 150px;
+        color: #61dafb;
+        /* Simple animation to make the React logo spin slowly */
+        animation: rotate 20s linear infinite;
+    }
+
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    /* Responsive for mobile */
+    @media (max-width: 768px) {
+        .container { flex-direction: column; text-align: center; }
+        .info-text { text-align: center; }
+    }
+
+    /* Why Choose Us Section Styles */
+    .features-section {
+        padding: 80px 5%;
+        background-color: #f8f9fa;
+        text-align: center;
+    }
+
+    .features-section h2 {
+        font-size: 32px;
+        margin-bottom: 50px;
+        color: #0d1117;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 40px 30px;
+        border-radius: 12px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    .feature-icon {
+        font-size: 45px;
+        color: #f39c12;
+        margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+
+    .feature-card p {
+        color: #666;
+        line-height: 1.6;
+        font-size: 15px;
+    }
+    /* Testimonials Section */
+    .testimonials-section {
+        padding: 80px 5%;
+        background: #ffffff;
+        text-align: center;
+    }
+
+    .testimonial-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 40px;
+    }
+
+    .testimonial-card {
+        background: #fbfbfb;
+        border: 1px solid #eee;
+        padding: 30px;
+        border-radius: 15px;
+        width: 350px;
+        text-align: left;
+        position: relative;
+    }
+
+    .testimonial-card i.quote {
+        font-size: 30px;
+        color: #00acee;
+        opacity: 0.2;
+        position: absolute;
+        top: 20px;
+        right: 20px;
+    }
+
+    .student-info {
+        display: flex;
+        align-items: center;
+        margin-top: 20px;
+    }
+
+    .student-img {
+        width: 50px;
+        height: 50px;
+        background: #ddd;
+        border-radius: 50%;
+        margin-right: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+        color: #555;
+    }
+
+    .testimonial-text {
+        font-style: italic;
+        color: #444;
+        line-height: 1.6;
+    }
+
+    .stars {
+        color: #f39c12;
+        margin-bottom: 10px;
+    }
+
+     footer {
+    background-color: #222b38;
+    color: #fff;
+    padding: 60px 10%;
+    font-size: 0.9rem;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr; /* Makes the middle column slightly narrower */
+    gap: 50px;
+}
+
+.footer-col h3 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+/* About Section */
+.footer-col.about p {
+    line-height: 1.8;
+    color: #adb5bd;
+}
+
+/* Quick Links Section */
+.footer-col.links ul {
+    list-style: none;
+}
+
+.footer-col.links ul li a {
+    display: block;
+    padding: 12px 15px;
+    color: #adb5bd;
+    text-decoration: none;
+    border-bottom: 1px solid #2d3848;
+    transition: 0.3s;
+}
+
+.footer-col.links ul li a.active-link {
+    background-color: #00a2ed;
+    color: white;
+    border-bottom: none;
+}
+
+/* Recent Courses Section */
+.recent-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #2d3848;
+}
+
+.recent-text a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.recent-text span {
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.recent-item img {
+    width: 60px;
+    height: 45px;
+    object-fit: cover;
+    margin-left: 15px;
+    border-left: 3px solid #00a2ed; /* Blue vertical line next to thumbnail */
+}
+
+/* Styling for the new logo */
+.logo-wrap {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.nav-logo {
+    height: 50px; /* Adjust this to make the logo larger or smaller */
+    width: auto;  /* Maintains original aspect ratio */
+    display: block;
+}
+
+/* Ensure the navbar container aligns everything correctly */
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 20px; /* Slight padding adjustment for the logo height */
+}
+
+/* Updated Nav Links to align with the taller logo */
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 25px;
+    margin: 0;
+}
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>Enquiry? +2348030955700 | ojkebyte@gmail.com</div>
+        <div class="top-links">
+            <i class="fab fa-facebook-f"></i>
+            <i class="fab fa-instagram"></i>
+            <i class="fab fa-whatsapp"></i>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo"><a href="#" class="logo-wrap">
+    <img src="Images/Logo1.jpeg" alt="Full-Stack Pilot" class="nav-logo">
+        </a></div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#" class="courses-link">Courses <i class="fas fa-chevron-up" style="font-size: 10px;"></i></a>
+                <div class="dropdown-content">
+                    <a href="UX.html"><i class="fas fa-pen-nib"></i>UI/UX Design</a>
+                    <a href="Frontend.html"><i class="fas fa-code"></i>Frontend</a>
+                    <a href="Backend.html"><i class="fas fa-database"></i>Backend</a>
+                    <a href="Fullstack.html"><i class="fas fa-layer-group"></i>Fullstack Development</a>
+                    <a href="React.html"><i class="fab fa-react"></i>React</a>
+                    <a href="Node Js.html"><i class="fab fa-node-js"></i>Node JS</a>
+                    <a href="Python.html"><i class="fab fa-python"></i>Python Programming</a>
+                    <a href="Video Editing.html"><i class="fas fa-video"></i> Video Editing</a>
+                </div>
+            </li>
+            <li><a href="Contact.html">Contact Us</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div style="position: relative;">
+                <i class="fas fa-shopping-cart" style="font-size: 20px;"></i>
+                <span style="position: absolute; top: -10px; right: -10px; background: #e67e22; color: white; border-radius: 50%; padding: 2px 6px; font-size: 10px;">0</span>
+            </div>
+            <a href="sign.html" class="btn-reg" style="padding: 10px 20px; font-size: 14px;">Login</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h4>START YOUR CAREER</h4>
+        <h1>Learn Digital Skills</h1>
+        <p>React is a powerful JavaScript library used for building dynamic user interfaces, primarily for single-page applications where data changes over time without requiring a full page reload.</p>
+        <a href="Registeration.html" class="btn-reg">Register and start now!</a>
+    </section>
+
+    <section class="info-section">
+    <div class="container">
+        <div class="info-image">
+            <i class="fab fa-react"></i>
+        </div>
+        <div class="info-text">
+            <span class="react-badge">MOST POPULAR LIBRARY</span>
+            <h2>What is React JS?</h2>
+            <p>
+                React is a powerful <strong>JavaScript library</strong> used for building modern user interfaces. 
+                Instead of refreshing the whole page, React updates only the parts that change, 
+                making your websites feel lightning-fast.
+            </p>
+            <p>
+                In our course, you will learn how to build "Components"—reusable building blocks 
+                of code that allow you to scale professional applications like Facebook, 
+                Instagram, and Netflix.
+            </p>
+            <a href="#" class="btn-reg" style="padding: 12px 24px; font-size: 15px;">View Syllabus</a>
+        </div>
+    </div>
+</section>
+
+    <section class="features-section">
+    <h2>Why Study at OJ Technology?</h2>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fas fa-project-diagram feature-icon"></i>
+            <h3>Hands-on Projects</h3>
+            <p>Don't just watch videos. Build real-world applications like e-commerce stores and social media dashboards to add to your portfolio.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-chalkboard-teacher feature-icon"></i>
+            <h3>Expert Mentorship</h3>
+            <p>Get direct access to industry professionals who will review your code and guide you through difficult technical concepts.</p>
+        </div>
+
+        <div class="feature-card">
+            <i class="fas fa-certificate feature-icon"></i>
+            <h3>Job Readiness</h3>
+            <p>We don't just teach code; we teach you how to pass interviews, optimize your GitHub, and land your first high-paying tech role.</p>
+        </div>
+    </div>
+</section>
+
+    <section class="testimonials-section">
+    <h4>SUCCESS STORIES</h4>
+    <h2>What Our Students Say</h2>
+
+    <div class="testimonial-container">
+        <div class="testimonial-card">
+            <i class="fas fa-quote-right quote"></i>
+            <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"The React program at OJ Technology changed my career path. I went from knowing nothing about design to landing a remote role in 4 months!"</p>
+            <div class="student-info">
+                <div class="student-img">EO</div>
+                <div>
+                    <strong>Emeka O.</strong><br>
+                    <small>UI/UX Graduate</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="testimonial-card">
+            <i class="fas fa-quote-right quote"></i>
+            <div class="stars">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Learning React here was so practical. The mentors actually take their time to explain the complex parts of the React program."</p>
+            <div class="student-info">
+                <div class="student-img">AS</div>
+                <div>
+                    <strong>Aisha S.</strong><br>
+                    <small>Fullstack Student</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <a href="https://wa.me/2348030955700?text=I%20want%20to%20enquire%20about%20a%20course" class="wa-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+    <div class="footer-container">
+        <div class="footer-col about">
+            <h3>About us</h3>
+            <p>OJ Technology offers professional training / services on Web Design / Development, Graphics Design, Video Editing, Mobile Apps Development, Digital Marketing and Motion Graphics. Our tools includes: HTML, CSS, Bootstrap, Javascript, ReactJS, NodeJS, Express, Firebase, MongoDB, ReactNative. We also offer training on Graphics Design using CorelDraw, Photoshop, Adobe Illustrator and InDesign. And also Train on Video Editing / Motion Graphics using Adobe Premier Pro and After Effect.</p>
+        </div>
+
+        <div class="footer-col links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active-link">Courses</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col recent">
+            <h3>Recent Courses</h3>
+            
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Fullstack Development Training...</a>
+                    <span><i class="far fa-clock"></i> June 17, 2024</span>
+                </div>
+                <img src="Images/Fullstack dev.png" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Video Editing Training With...</a>
+                    <span><i class="far fa-clock"></i> October 15, 2022</span>
+                </div>
+                <img src="Images/Pro.jpg" alt="Course">
+            </div>
+
+            <div class="recent-item">
+                <div class="recent-text">
+                    <a href="#">Motion Graphics & VFX Training...</a>
+                    <span><i class="far fa-clock"></i> December 3, 2020</span>
+                </div>
+                <img src="Images/VFX.jpg" alt="Course">
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

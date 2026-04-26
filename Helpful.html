@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJ Technology Registration</title>
+    <style>
+        body {
+            background-color: #312e52;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        /* The Main Border Box */
+        .form-border {
+            width: 100%;
+            max-width: 650px;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 40px;
+            box-sizing: border-box;
+        }
+
+        h1 { text-align: center; margin: 0 0 10px 0; font-size: 2.2rem; }
+        p.subtitle { text-align: center; margin-bottom: 35px; opacity: 0.8; }
+
+        .form-group { margin-bottom: 25px; }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .required { color: #ff4d4d; }
+
+        /* Input Styling */
+        input[type="text"],
+        input[type="tel"],
+        input[type="number"],
+        input[type="date"],
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Error Glow Effect */
+        input:invalid:focus, select:invalid:focus {
+            border: 1px solid #ff4d4d;
+            box-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+        }
+
+        .name-row { display: flex; gap: 15px; }
+
+        /* Gender Selection */
+        .gender-options { display: flex; gap: 15px; }
+        .gender-box {
+            flex: 1;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        .gender-box input { margin-right: 10px; }
+
+        /* Date Picker Specifics */
+        .date-input { width: 220px !important; }
+        input::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+
+        /* Blue Submit Button */
+        .submit-btn {
+            width: 100%;
+            background-color: #0056ff; /* Vibrant blue */
+            color: white;
+            padding: 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover { background-color: #0044cc; }
+
+        ::placeholder { color: rgba(255, 255, 255, 0.3); }
+        select option { background-color: #312e52; }
+    </style>
+</head>
+<body>
+
+<div class="form-border">
+    <h1>OJ Technology Course Registration Form</h1>
+    <p class="subtitle">Would you like to join our OJ Technology course?</p>
+
+    <form id="regForm">
+        <div class="form-group">
+            <label>Student name:<span class="required">*</span></label>
+            <div class="name-row">
+                <input type="text" placeholder="First" required>
+                <input type="text" placeholder="Last" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Phone number:<span class="required">*</span></label>
+            <input type="tel" placeholder="### ### ####" required>
+        </div>
+
+        <div class="form-group">
+            <label>Gender:<span class="required">*</span></label>
+            <div class="gender-options">
+                <label class="gender-box">
+                    <input type="radio" name="gender" required> Male
+                </label>
+                <label class="gender-box">
+                    <input type="radio" name="gender"> Female
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Age:<span class="required">*</span></label>
+            <input type="number" required>
+        </div>
+
+        <div class="form-group">
+            <label>School name:<span class="required">*</span></label>
+            <input type="text" style="width: 50%;">
+        </div>
+
+        <div class="form-group">
+            <label>What program are you planning to enroll with?<span class="required">*</span></label>
+            <select required>
+                <option class="green" value="" disabled selected>Please select</option>
+                <option value="design">UI/UX Design</option>
+                <option value="design">Frontend</option>
+                <option value="design"> Backend</option>
+                <option value="design">Fullstack Development</option>
+                <option value="design">React</option>
+                <option value="web">Node JS</option>
+                <option value="data">Python Programming</option>
+                <option value="design">Video Editing</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Please choose a date:<span class="required">*</span></label>
+            <input type="date" class="date-input" required>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Form</button>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('regForm');
+    
+    form.addEventListener('submit', function(e) {
+        // Stop the default form submission
+        e.preventDefault();
+
+        if (!form.checkValidity()) {
+            // If they forgot a field, scroll back
+            const firstInvalid = form.querySelector(':invalid');
+            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstInvalid.focus();
+        } else {
+            // IF VALID: Redirect to your link here
+            window.location.href = "Payment Offer.html";
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link class="logo" rel="icon" type="image/png" href="Images/Logo1.jpeg">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #00d2ff 0%, #3a7bd5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* The Card Container */
+        .reg-card {
+            background: #fff;
+            width: 95%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Navigation Buttons --- */
+        .nav-icons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+        }
+
+        .back-btn, .close-btn {
+            text-decoration: none;
+            color: #00bcd4;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .back-btn:hover, .close-btn:hover {
+            color: #3a7bd5;
+        }
+
+        /* --- Form Styling --- */
+        h2 {
+            text-align: center;
+            color: #2196f3;
+            font-size: 1.6rem;
+            margin: 20px 0 30px;
+            letter-spacing: 1px;
+        }
+        h2::before, h2::after { content: " • "; }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.75rem;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .input-group input {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid #e0f7fa;
+            padding: 10px 0;
+            outline: none;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            border-bottom-color: #00bcd4;
+        }
+
+        /* Checkbox Section */
+        .terms {
+            display: flex;
+            gap: 10px;
+            margin: 25px 0;
+            font-size: 0.7rem;
+            color: #aaa;
+            line-height: 1.5;
+        }
+
+        /* Gradient Button */
+        .create-btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 4px;
+            background: linear-gradient(to right, #2196f3, #00e5ff);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(33, 150, 243, 0.4);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 0.8rem;
+            color: #777;
+        }
+
+        .footer-text a {
+            color: #2196f3;
+            text-decoration: none;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="reg-card">
+        <div class="nav-icons">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Home
+            </a>
+        </div>
+
+        <h2>Sign Up Form</h2>
+
+        <form>
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" placeholder="John Doe" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" placeholder="john@example.com" required>
+            </div>
+
+            <div class="input-group">
+                <label>Phone Number</label>
+                <input type="text" placeholder="11 digits numbers">
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="input-group">
+                <label>Confirm Password</label>
+                <input type="password" placeholder="••••••••" required>
+            </div>
+
+            <div class="terms">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">I agree to the terms of service and privacy policy of this platform.</label>
+            </div>
+
+            <button type="submit" class="create-btn">Create Account</button>
+        </form>
+
+        <p class="footer-text">
+            Already have an account? <a href="sign.html">Sign in</a>
+        </p>
+    </div>
+
+</body>
+</html>
